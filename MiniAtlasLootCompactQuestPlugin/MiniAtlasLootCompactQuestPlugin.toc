@@ -1,0 +1,17 @@
+## Interface: 16000, 16001, 120100
+## Title: Mini |cFFFFD100AtlasLoot Compact|r Quest Plugin
+## Title-koKR: Mini |cFFFFD100AtlasLoot Compact|r 퀘스트 플러그인
+## Notes: Adds a quest tab to Mini AtlasLoot Compact: every dungeon quest, its chain, places and rewards. Requires Mini AtlasLoot Compact.
+## Notes-koKR: Mini AtlasLoot Compact 에 퀘스트 탭을 더합니다. 던전 퀘스트와 연퀘 진행, 위치, 보상을 한 화면에서 봅니다. Mini AtlasLoot Compact 필요.
+## IconTexture: Interface\GossipFrame\AvailableQuestIcon
+## Author: Min
+## Version: 0.6.2
+## Dependencies: MiniAtlasLootCompact
+## SavedVariables: MiniAtlasLootCompactQuestDB
+## X-License: GPL-3.0-or-later
+## X-Credits: pfQuest (Eric Mauser / Shagu, MIT) - classic quest data; AtlasLoot Continued (GPL v2) - dungeon quest list and rewards; Beester's Dungeon Maps and NeedRoll (GPL-3.0, from QuestieDB) - Forever quest data
+
+Labels.lua
+Data\Quests.lua
+Quest.lua
+UI.lua
