@@ -268,13 +268,15 @@ local function AddPlace(out, label, place, indent)
 	if place.item then out[#out + 1] = { kind = "item", item = place.item, indent = indent } end
 end
 
--- 경험치와 돈 "경험치 약 6,600  ·  1골드 98실버" (아는 것이 없으면 nil)
+-- 경험치와 돈을 게임 아이콘으로 "[XP] 약 6,600    1[금화] 98[은화]" (아는 것이 없으면 nil)
+local XP_ICON = "|TInterface\\Icons\\XP_Icon:14:14:0:0:64:64:6:58:6:58|t "
+local COIN = { "%d|TInterface\\MoneyFrame\\UI-GoldIcon:13:13:2:0|t", "%d|TInterface\\MoneyFrame\\UI-SilverIcon:13:13:2:0|t", "%d|TInterface\\MoneyFrame\\UI-CopperIcon:13:13:2:0|t" }
 local function Coins(money)
 	local t = {}
 	for n, v in ipairs({ math.floor(money / 10000), math.floor(money / 100) % 100, money % 100 }) do
-		if v > 0 then t[#t + 1] = format(L.COIN[n], v) end
+		if v > 0 then t[#t + 1] = format(COIN[n], v) end
 	end
-	return table.concat(t, " ")
+	return table.concat(t, "  ")
 end
 local function Number(n)
 	local s = tostring(math.floor(n + 0.5))
@@ -282,9 +284,9 @@ local function Number(n)
 end
 local function GainText(xp, exact, money)
 	local t = {}
-	if not xp then t[1] = L.XP_UNKNOWN elseif xp > 0 then t[1] = format(exact and L.XP or L.XP_ABOUT, Number(xp)) end
+	if not xp then t[1] = L.XP_UNKNOWN elseif xp > 0 then t[1] = XP_ICON..(exact and Number(xp) or format(L.XP_ABOUT, Number(xp))) end
 	if money and money > 0 then t[#t + 1] = Coins(money) elseif money and money < 0 then t[#t + 1] = format(L.COST, Coins(-money)) end
-	return #t > 0 and table.concat(t, "  ·  ") or nil
+	return #t > 0 and table.concat(t, "     ") or nil
 end
 
 -- 퀘스트 하나의 시작, 목표, 반납
@@ -309,7 +311,7 @@ local function AddQuest(out, id, state, indent, gain)
 	for n, t in ipairs(q.t or {}) do AddPlace(out, n == 1 and L.PLACE or nil, Q.Place(t), indent) end
 	AddPlace(out, L.TURN_IN, Q.Place(q.e), indent)
 	local text = gain and GainText(Q.Gain(id))
-	if text then out[#out + 1] = { kind = "text", label = L.GAIN, text = text, indent = indent, color = C.gold } end
+	if text then out[#out + 1] = { kind = "text", label = L.GAIN, text = text, indent = indent } end
 end
 
 -- 오른쪽 칸에 보일 줄들. opened = 펼친 단계
@@ -380,7 +382,7 @@ function ns.BuildDetail(key, id, opened, as)
 
 	out[#out + 1] = { header = true, text = L.REWARD }
 	local gain = GainText(Q.Gain(id))
-	if gain then out[#out + 1] = { kind = "text", text = gain, x = 10, color = C.gold } end
+	if gain then out[#out + 1] = { kind = "text", text = gain, x = 10 } end
 	if p.total > 1 then -- 연퀘를 다 하면 받는 경험치와 돈 (모르는 단계가 있으면 보이지 않는다)
 		local xp, exact, money = 0, true, 0
 		for _, i in ipairs(p.chain) do

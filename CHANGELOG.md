@@ -1,3 +1,30 @@
+# 1.0.0 (2026-12-13)
+
+First release. Requires AtlasLoot Continued and Mini AtlasLoot Compact 1.2.9 or later.
+
+- [Bosses] and [Quests] tabs in the Mini AtlasLoot Compact window: every quest of the dungeon with its state
+- Whole quest chains with your progress; steps that can be done in any order are grouped as branches
+- Where each quest starts, happens and ends (click to show it on the map)
+- Item rewards, experience and money, and follow-up quests
+- Your class only, or all classes
+
+첫 배포 버전. AtlasLoot Continued 와 Mini AtlasLoot Compact 1.2.9 이상이 필요합니다.
+
+- Mini AtlasLoot Compact 창에 [보스] [퀘스트] 탭: 던전 퀘스트를 상태와 함께 한 목록으로
+- 연퀘 전체와 진행 상황. 순서 상관없이 할 수 있는 단계는 갈래로 묶어 표시
+- 시작, 목표, 반납 위치 (누르면 지도에 표시)
+- 보상 아이템, 경험치와 돈, 이어지는 퀘스트
+- 내 직업만 또는 모든 직업 보기
+
+---
+
+Before the first release / 배포 전 개발 기록
+
+# 0.6.3 (2026-12-13)
+
+- Experience and money use the game's icons.
+- 경험치와 돈을 게임 아이콘으로 표시.
+
 # 0.6.2 (2026-12-13)
 
 - Quests tied to Molten Core, which the game does not know yet, are marked "Not released" and not counted.

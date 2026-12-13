@@ -194,7 +194,7 @@ check(sum('지금 할 단계' in x for x in lua.eval('__TT').values()) == 2, 'ro
 # 보상: 대표 퀘스트에 없으면 이어지는 퀘스트의 것까지
 d = drows('StratholmeLivingForever', 5848)
 at = d.index('#보상')
-check('경험치 약 13,850' in d[at + 1] and '1골드 98실버' in d[at + 1] and '이어지는 퀘스트에서 줍니다' in ' '.join(d[at:]) and any('탤런의 꿈' in x for x in d[at:]) and sum(x.startswith('item') for x in d[at:]) == 5, 'Of Love and Family: rewards of its last follow-up')
+check('XP_Icon' in d[at + 1] and '약 13,850' in d[at + 1] and '1|TInterface\\MoneyFrame\\UI-GoldIcon' in d[at + 1] and '98|TInterface\\MoneyFrame\\UI-SilverIcon' in d[at + 1] and '이어지는 퀘스트에서 줍니다' in ' '.join(d[at:]) and any('탤런의 꿈' in x for x in d[at:]) and sum(x.startswith('item') for x in d[at:]) == 5, 'Of Love and Family: rewards of its last follow-up')
 check(any('탤런의 꿈' in x for x in d[:at]), 'follow-ups are followed to the end')
 
 # 아직 공개되지 않은 퀘스트

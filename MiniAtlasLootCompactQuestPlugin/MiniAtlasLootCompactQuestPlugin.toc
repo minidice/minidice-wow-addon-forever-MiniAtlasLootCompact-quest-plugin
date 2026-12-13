@@ -5,7 +5,7 @@
 ## Notes-koKR: Mini AtlasLoot Compact 에 퀘스트 탭을 더합니다. 던전 퀘스트와 연퀘 진행, 위치, 보상을 한 화면에서 봅니다. Mini AtlasLoot Compact 필요.
 ## IconTexture: Interface\GossipFrame\AvailableQuestIcon
 ## Author: Min
-## Version: 0.6.2
+## Version: 1.0.0
 ## Dependencies: MiniAtlasLootCompact
 ## SavedVariables: MiniAtlasLootCompactQuestDB
 ## X-License: GPL-3.0-or-later
