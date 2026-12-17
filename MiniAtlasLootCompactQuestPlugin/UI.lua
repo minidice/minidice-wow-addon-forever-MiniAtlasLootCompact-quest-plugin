@@ -569,6 +569,31 @@ local function Attach()
 	mineButton:SetPoint("TOPLEFT", q2, "TOPLEFT", 6, -27)
 	allButton:SetPoint("LEFT", mineButton, "RIGHT", 4, 0)
 
+	-- Compact 1.2.12 부터 칸 너비가 바뀐다 (창 크기 · 칸 경계 끌기). 탭과 직업 버튼은 두 개씩 가운데 칸 안에 들게 줄이고,
+	-- 퀘스트 내용은 줄바꿈 너비가 달라졌으니 다시 그린다 (OnUpdate 가 0.3초 뒤에 한 번)
+	local function fit()
+		local w = f.c2:GetWidth()
+		if not w or w <= 0 then return end
+		local half = math.floor((w - 16) / 2) -- 왼쪽 6 + 사이 4 + 오른쪽 6
+		local tw, cw = math.max(36, math.min(76, half)), math.max(36, math.min(112, half))
+		bossTab:SetWidth(tw) questTab:SetWidth(tw)
+		mineButton:SetWidth(cw) allButton:SetWidth(cw)
+	end
+	local lastWidth
+	function ns.OnColumnsResized()
+		fit()
+		local w = f.c3:GetWidth() -- q3 는 c3 와 같은 자리
+		if w and w > 0 and w ~= lastWidth then
+			if lastWidth then dirty = true end
+			lastWidth = w
+		end
+	end
+	for _, p in ipairs({ f.c2, f.c3, q2, q3 }) do
+		if p.HookScript then p:HookScript("OnSizeChanged", ns.OnColumnsResized) end
+	end
+	ns.OnColumnsResized()
+	function ns.NeedsRefresh() return dirty end
+
 	-- 퀘스트·아이템 정보가 바뀌면 보이는 동안만, 0.3초에 한 번 다시 그린다
 	local ev, wait, learn = CreateFrame("Frame", nil, q2), 0, 0
 	for _, e in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_DATA_LOAD_RESULT", "GET_ITEM_INFO_RECEIVED" }) do

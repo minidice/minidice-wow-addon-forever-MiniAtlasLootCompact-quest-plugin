@@ -312,6 +312,29 @@ miss = lua.eval('''function(p, AL) local t = {} for key, d in pairs(p.Dungeons) 
   for nme in pairs(names) do t[#t + 1] = key..": "..nme end end return table.concat(t, "; ") end''')(pl, None)
 check(miss == '', 'every AtlasLoot reward row has its quest (%s)' % miss[:300])
 
+# 칸 너비 (Compact 1.2.12 의 창 크기 · 칸 경계 끌기): 탭·직업 버튼은 가운데 칸 안에 두 개씩, 내용 칸 너비가 바뀌면 다시 그림
+r = lua.eval('''function(p, M)
+  M.SelectDungeon("BlackfathomDeepsForever")
+  p.SetMode("quest")
+  local f = MiniAtlasLootCompactFrame
+  local names, w = { "보스", "퀘스트", "내 직업", "모든 직업" }, {}
+  for _, t in ipairs(names) do local b = __find(t) if b then rawset(b, "SetWidth", function(_, x) w[t] = x end) end end
+  local function widths() local o = {} for i, t in ipairs(names) do o[i] = tostring(w[t]) end return table.concat(o, ",") end
+  rawset(f.c2, "GetWidth", function() return 110 end)
+  rawset(f.c3, "GetWidth", function() return 500 end)
+  p.OnColumnsResized()
+  local narrow = widths()
+  rawset(f.c2, "GetWidth", function() return 300 end)
+  p.OnColumnsResized()
+  local wide = widths()
+  local before = p.NeedsRefresh()
+  rawset(f.c3, "GetWidth", function() return 400 end)
+  p.OnColumnsResized()
+  return { narrow = narrow, wide = wide, before = before, after = p.NeedsRefresh() } end''')(pl, lua.eval('MiniAtlasLootCompact'))
+check(r['narrow'] == '47,47,47,47', 'narrow boss column: tabs and class buttons fit, two each (%s)' % r['narrow'])
+check(r['wide'] == '76,76,112,112', 'wide column: full size buttons (%s)' % r['wide'])
+check(not r['before'] and r['after'], 'detail is redrawn when its column width changes')
+
 # 6. 옛 Compact (공개 안 됨): 오류 없이 안내만
 lua.execute('__SAVE = MiniAtlasLootCompact MiniAtlasLootCompact = nil')
 load_plugin(lua.table())

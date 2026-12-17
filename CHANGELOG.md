@@ -1,3 +1,9 @@
+# 1.0.1 (2026-12-17)
+
+- Fits the resizable Mini AtlasLoot Compact window (1.2.12): when the boss column is made narrow, the [Bosses] [Quests] tabs and the [My class] [All classes] buttons shrink to stay inside it, and the quest text is wrapped again for the new width
+
+Mini AtlasLoot Compact 1.2.12 의 창 크기 조절에 맞췄습니다. 보스 칸을 좁히면 [보스] [퀘스트] 탭과 [내 직업] [모든 직업] 버튼이 칸 안에 들게 줄어들고, 퀘스트 내용도 새 너비로 다시 줄바꿈합니다.
+
 # 1.0.0 (2026-12-13)
 
 First release. Requires AtlasLoot Continued and Mini AtlasLoot Compact 1.2.9 or later.

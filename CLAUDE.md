@@ -28,6 +28,7 @@ tests/test.py               실제 Compact·AtlasLoot 파일로 시험: python t
 - 반복 퀘스트는 게임이 완료로 기록하지 않아 "한 적 없음" 으로 보인다.
 - 보상은 자료(`r`)에 있는 것을 쓴다. `r` 이 없는 퀘스트만 게임에서 AtlasLoot 의 던전 "Quest Rewards" 줄(글자 줄 = 영어 퀘스트 이름, `QuestRewards.lua`의 `INV_Misc_Note_01`)을 읽고, 없으면 게임 API.
 - 화면: Compact 의 c2, c3, crumb 를 숨기고 같은 자리에 q2, q3, crumb. 공격대와 다른 탭에는 탭이 없다. 아이템 검색 중에는 Compact 화면.
+- 칸 너비 (1.0.1, Compact 1.2.12 의 창 크기 · 칸 경계 끌기, 보스 칸 최소 110): c2·c3·q2·q3 의 OnSizeChanged → `ns.OnColumnsResized`. 탭(최대 76)·직업 버튼(최대 112)은 (c2 너비 - 16) / 2 로 줄임 (최소 36). c3 너비가 바뀌면 `dirty` → OnUpdate 가 0.3초 뒤 Refresh (퀘스트 내용 줄바꿈 `Wrap` 이 그릴 때 너비를 씀).
 
 ## 자료와 라이선스 (2026-12-13 부터 GPL-3.0-or-later)
 - pfQuest (MIT, Eric Mauser/Shagu): 클래식 퀘스트와 한국어. `LICENSE-pfQuest.txt` 를 함께 배포한다. 커밋 104f356.
