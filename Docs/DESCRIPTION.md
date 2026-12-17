@@ -1,6 +1,7 @@
 <!-- CurseForge
 Name: Mini AtlasLoot Compact Quest Plugin
-Summary: Adds a quest tab to Mini AtlasLoot Compact on WoW Forever: every dungeon quest with its whole chain, your progress, places on the map, item rewards, experience and money. Korean and English. Requires Mini AtlasLoot Compact 1.2.9+ and AtlasLoot Continued.
+Summary: Adds a quest tab to Mini AtlasLoot Compact on WoW Forever: every dungeon quest with its full chain, your progress, map locations, item rewards, XP and money. Korean and English.
+Summary (한국어): Mini AtlasLoot Compact 에 퀘스트 탭을 더합니다. 던전별 퀘스트와 연퀘 전체, 진행 상황, 지도 위치, 보상 아이템, 경험치와 돈을 한 화면에서. 한국어·영어 지원.
 Categories: Quests & Leveling (main), Boss Encounters
 License: GNU General Public License version 3 (GPLv3)
 Relations > Required Dependency: Mini AtlasLoot Compact, AtlasLoot Continued
